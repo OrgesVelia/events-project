@@ -1,0 +1,27 @@
+<h1 class="page-title">Clients</h1>
+
+<div class="toolbar">
+  <div class="filters">
+    <label for="client-search">Search</label>
+    <input id="client-search" type="search" placeholder="Client name" (input)="onSearch($event)" />
+
+    <label for="client-industry">Industry</label>
+    <select id="client-industry" (change)="onIndustry($event)">
+      <option value="">All industries</option>
+      @for (i of industries; track i) {
+        <option [value]="i">{{ i }}</option>
+      }
+    </select>
+  </div>
+  <a mat-flat-button routerLink="/clients/new">New client</a>
+</div>
+
+@if (state().loading) {
+  <p role="status">Loading clients...</p>
+}
+@if (state().error; as error) {
+  <p role="alert" class="error">Could not load clients: {{ error }}</p>
+}
+@if (state().data) {
+  <app-client-table [clients]="filteredClients()" [emptyMessage]="emptyMessage()" />
+}

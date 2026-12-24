@@ -1,0 +1,17 @@
+table {
+  width: 100%;
+}
+
+.client-row {
+  cursor: pointer;
+}
+
+.client-row:hover {
+  background: var(--color-surface-alt);
+}
+
+.empty-message {
+  padding: var(--space-3);
+  text-align: center;
+  color: var(--color-muted);
+}

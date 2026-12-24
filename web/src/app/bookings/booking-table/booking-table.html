@@ -1,0 +1,52 @@
+<table mat-table [dataSource]="dataSource" matSort>
+  <ng-container matColumnDef="name">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th>
+    <td mat-cell *matCellDef="let row">
+      <a [routerLink]="['/bookings', row.id, 'edit']">{{ row.name }}</a>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="clientName">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Client</th>
+    <td mat-cell *matCellDef="let row">
+      <a [routerLink]="['/clients', row.clientId]">{{ row.clientName }}</a>
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="eventDate">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Event date</th>
+    <td mat-cell *matCellDef="let row">{{ row.eventDate | date: 'mediumDate' }}</td>
+  </ng-container>
+
+  <ng-container matColumnDef="status">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+    <td mat-cell *matCellDef="let row"><app-status-badge [status]="row.status" /></td>
+  </ng-container>
+
+  <ng-container matColumnDef="contractValue">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Contract value</th>
+    <td mat-cell *matCellDef="let row">
+      {{ row.contractValue | currency: 'USD' : 'symbol' : '1.0-0' }}
+    </td>
+  </ng-container>
+
+  <ng-container matColumnDef="plannerId">
+    <th mat-header-cell *matHeaderCellDef mat-sort-header>Planner</th>
+    <td mat-cell *matCellDef="let row">
+      @if (row.plannerId) {
+        {{ plannerNames().get(row.plannerId) ?? row.plannerId }}
+      } @else {
+        No planner
+      }
+    </td>
+  </ng-container>
+
+  <tr mat-header-row *matHeaderRowDef="columns()"></tr>
+  <tr mat-row *matRowDef="let row; columns: columns()" class="booking-row"></tr>
+
+  <tr class="mat-row" *matNoDataRow>
+    <td class="mat-cell empty-message" [attr.colspan]="columns().length">{{ emptyMessage() }}</td>
+  </tr>
+</table>
+
+<mat-paginator [pageSizeOptions]="[10, 25, 50]" showFirstLastButtons />

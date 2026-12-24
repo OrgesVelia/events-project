@@ -1,0 +1,85 @@
+<h1 class="page-title">{{ id() ? 'Edit booking' : 'New booking' }}</h1>
+
+@if (loading()) {
+  <p role="status">Loading booking...</p>
+} @else if (loadError(); as error) {
+  <p role="alert" class="form-error">Could not load booking: {{ error }}</p>
+} @else {
+  <form class="form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (formError(); as error) {
+      <p role="alert" class="form-error">{{ error }}</p>
+    }
+
+    <div class="form-field">
+      <label for="clientId">Client</label>
+      <select id="clientId" formControlName="clientId" (change)="onClientPicked()">
+        <option value="" disabled>Choose a client</option>
+        @for (c of clients(); track c.id) {
+          <option [ngValue]="c.id">{{ c.name }}</option>
+        }
+      </select>
+      @if (fieldError(form.controls.clientId, 'Client'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="plannerId">Planner</label>
+      <select id="plannerId" formControlName="plannerId">
+        <option [ngValue]="null">No planner</option>
+        @for (p of planners(); track p.id) {
+          <option [ngValue]="p.id">{{ plannerName(p) }}</option>
+        }
+      </select>
+      @if (fieldError(form.controls.plannerId, 'Planner'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="name">Event name</label>
+      <input id="name" formControlName="name" />
+      @if (fieldError(form.controls.name, 'Event name'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        @for (s of statuses; track s) {
+          <option [ngValue]="s">{{ s }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="form-field">
+      <label for="contractValue">Contract value ($)</label>
+      <input id="contractValue" type="number" min="0" step="0.01" formControlName="contractValue" />
+      @if (
+        fieldError(form.controls.contractValue, 'Contract value', 'Contract value can have at most 2 decimal places.');
+        as message
+      ) {
+        <p class="field-error">{{ message }}</p>
+      } @else if (form.hasError('completedNeedsValue') && form.controls.contractValue.touched) {
+        <p class="field-error">A completed booking needs a contract value above $0.</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="eventDate">Event date</label>
+      <input id="eventDate" type="date" formControlName="eventDate" />
+      @if (fieldError(form.controls.eventDate, 'Event date'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button mat-flat-button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button>
+      <a mat-button routerLink="/bookings">Cancel</a>
+      @if (id()) {
+        <button mat-button type="button" class="delete" (click)="confirmDelete()">Delete booking</button>
+      }
+    </div>
+  </form>
+}

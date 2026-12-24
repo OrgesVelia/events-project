@@ -2,17 +2,10 @@
   "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
   "version": 1,
   "cli": {
-    "packageManager": "npm"
+    "packageManager": "npm",
+    "analytics": false
   },
   "newProjectRoot": "projects",
-  "schematics": {
-    "@schematics/angular:application": {
-      "testRunner": "karma"
-    },
-    "@schematics/angular:library": {
-      "testRunner": "karma"
-    }
-  },
   "projects": {
     "web": {
       "projectType": "application",
@@ -69,12 +62,6 @@
             }
           },
           "defaultConfiguration": "development"
-        },
-        "test": {
-          "builder": "@angular/build:unit-test",
-          "options": {
-            "runner": "karma"
-          }
         }
       }
     }

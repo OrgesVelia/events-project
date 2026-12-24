@@ -1,0 +1,16 @@
+<h1 class="page-title">Bookings</h1>
+
+<div class="toolbar">
+  <app-status-filter [status]="selectedStatus()" (statusChange)="changeStatus($event)" />
+  <a mat-flat-button routerLink="/bookings/new">New booking</a>
+</div>
+
+@if (state().loading) {
+  <p role="status">Loading bookings...</p>
+}
+@if (state().error; as error) {
+  <p role="alert" class="error">Could not load bookings: {{ error }}</p>
+}
+@if (state().data) {
+  <app-booking-table [bookings]="filteredBookings()" [emptyMessage]="emptyMessage()" />
+}

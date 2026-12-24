@@ -1,0 +1,63 @@
+<h1 class="page-title">{{ id() ? 'Edit planner' : 'New planner' }}</h1>
+
+@if (loading()) {
+  <p role="status">Loading planner...</p>
+} @else if (loadError(); as error) {
+  <p role="alert" class="form-error">Could not load planner: {{ error }}</p>
+} @else {
+  <form class="form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+    @if (formError(); as error) {
+      <p role="alert" class="form-error">{{ error }}</p>
+    }
+
+    <div class="form-field">
+      <label for="firstName">First name</label>
+      <input id="firstName" formControlName="firstName" />
+      @if (fieldError(form.controls.firstName, 'First name'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="lastName">Last name</label>
+      <input id="lastName" formControlName="lastName" />
+      @if (fieldError(form.controls.lastName, 'Last name'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="title">Title</label>
+      <input id="title" formControlName="title" />
+      @if (fieldError(form.controls.title, 'Title'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="email">Email</label>
+      <input id="email" type="email" formControlName="email" />
+      @if (fieldError(form.controls.email, 'Email'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-field">
+      <label for="phone">Phone</label>
+      <input id="phone" formControlName="phone" placeholder="555-555-5555" />
+      @if (fieldError(form.controls.phone, 'Phone', 'Phone must look like 555-555-5555.'); as message) {
+        <p class="field-error">{{ message }}</p>
+      }
+    </div>
+
+    <div class="form-actions">
+      <button mat-flat-button type="submit" [disabled]="saving()">{{ saving() ? 'Saving...' : 'Save' }}</button>
+      @if (ownerClientId(); as clientId) {
+        <a mat-button [routerLink]="['/clients', clientId]">Cancel</a>
+      }
+      @if (id()) {
+        <button mat-button type="button" class="delete" (click)="confirmDelete()">Delete planner</button>
+      }
+    </div>
+  </form>
+}

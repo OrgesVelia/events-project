@@ -1,0 +1,23 @@
+<h1 class="page-title">Events Dashboard</h1>
+
+@if (report().loading) {
+  <p role="status">Loading pipeline...</p>
+} 
+@if (report().error; as error) {
+  <p role="alert" class="error">Could not load pipeline: {{ error }}</p>
+}
+@if( report().data; as data){
+    <section class="cards">
+        @for( s of data.statuses; track s.status){
+            <a class="status-card" routerLink="/bookings" [queryParams]="{ status: s.status }">
+                <app-status-badge [status]="s.status"/>
+                <span class="count">{{ s.count }} {{ s.count === 1 ? 'booking' : 'bookings' }}</span>
+                <span class="amount">{{ s.amount | currency: 'USD' : 'symbol' : '1.0-0' }} </span>
+            </a>
+        }
+    </section>
+    <p class="open-total">
+        Open: {{ data.open.count }} {{ data.open.count === 1 ? 'booking' : 'bookings' }},
+        {{data.open.amount | currency:'USD':'symbol':'1.0-0'}}
+    </p>
+}

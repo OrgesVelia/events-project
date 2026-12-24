@@ -114,11 +114,13 @@ export class PgBookingStore {
 
     async bookingPipeline(){
         const [pipeline, open] = await Promise.all([
-            this.db.query(`SELECT status, count(*)::int as count, sum(contract_value) as amount 
+            this.db.query(
+            `SELECT status, count(*)::int as count, sum(contract_value) as amount 
             FROM bookings
             GROUP BY status`),
 
-            this.db.query(`SELECT count(*)::int as count,
+            this.db.query(
+            `SELECT count(*)::int as count,
             sum(contract_value) as amount
             FROM bookings
             WHERE status IN ('Inquiry', 'Tentative Hold', 

@@ -1,0 +1,9 @@
+table {
+  width: 100%;
+}
+
+.empty-message {
+  padding: var(--space-3);
+  text-align: center;
+  color: var(--color-muted);
+}

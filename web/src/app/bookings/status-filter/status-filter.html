@@ -1,0 +1,7 @@
+<label for="status-filter">Status</label>
+<select id="status-filter" (change)="onChange($event)">
+  <option value="" [selected]="status() === null">All statuses</option>
+  @for (s of statuses; track s) {
+    <option [value]="s" [selected]="s === status()">{{ s }}</option>
+  }
+</select>
